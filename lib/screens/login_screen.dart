@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -36,22 +36,27 @@ class _LoginScreenState extends State<LoginScreen> {
   await Future.delayed(const Duration(milliseconds: 800));
 
   // Regla simple: cualquier email válido + contraseña exacta "123456"
-  const requiredPass = '123456';
+  
   final email = _emailCtrl.text.trim();
+  final password = _pwdCtrl.text.trim();
 
   ('Email ingresado: "$email"');
-  print('Contraseña ingresada: "${_pwdCtrl.text}"');
+  ('Contraseña ingresada: "${_pwdCtrl.text}"');
+ 
+  final sixDigits = RegExp(r'^\d{6}$');
 
-  if (_pwdCtrl.text.trim() == requiredPass) {
+    if (sixDigits.hasMatch(password)) {
     if (!mounted) return;
-    Navigator.pushReplacementNamed(context, '/welcome', arguments: email);
-  } else {
+      Navigator.pushReplacementNamed(context, '/welcome', arguments: email);
+    } 
+    else {
     setState(() {
-      _error = 'Contraseña incorrecta. Prueba con 123456.';
-      _isLoading = false;
+    _error = 'La contraseña debe tener exactamente 6 dígitos numéricos.';
+    _isLoading = false;
     });
+  } 
   }
-}
+
 
 
   String? _validateEmail(String? v) {
